@@ -1,0 +1,151 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+h2 {
+  margin-top: 0;
+  color: #334155;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #64748b;
+}
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button {
+  margin-top: 15px;
+  padding: 10px 14px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+button:hover {
+  background: #4338ca;
+}
+    </style>
+    <!-- Registration -->
+    <!-- <section class="card">
+      <h2>Register / Ticketing</h2>
+      <form id="registerForm">
+        <label>Selected Event</label>
+        <input type="text" id="selectedEvent" readonly>
+
+        <label>Your Name</label>
+        <input type="text" id="attName" required>
+
+        <label>Email</label>
+        <input type="email" id="attEmail" required>
+
+        <button type="submit">Register</button>
+      </form>
+      <p id="registerStatus" class="status"></p>
+    </section>
+     <section class="card">
+      <h2>Attendees</h2>
+      <div id="attendeeSection">
+        <p class="status">Select an event and click "View Attendees" to see registrations.</p>
+        <ul id="attendeesList"></ul>
+        <button id="downloadBtn" style="display:none;">Download ticket</button> -->
+      <!-- </div>
+    </section>
+    <script src="pro2js.js"></script>
+</body>
+</html> --> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Event Management</title>
+  <link rel="stylesheet" href="./MAHI.CSS">
+</head>
+<body>
+  <style></style>
+  <header>
+    <h1>Register for Event</h1>
+    <nav>
+      <a href="create.html">Create Event</a>
+      <a href="register.html">Register</a>
+      <a href="events.html">View Events</a>
+      <a href="attendees.html">View Attendees</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="registerForm">
+      <label>Select Event</label>
+      <select id="eventSelect" required></select>
+
+      <label>Your Name</label>
+      <input type="text" id="attName" required>
+
+      <label>Email</label>
+      <input type="email" id="attEmail" required>
+
+      <button type="submit">Register</button>
+    </form>
+    <p id="registerStatus" class="status"></p>
+  </main>
+
+  <script >
+    const registerForm = document.getElementById("registerForm");
+const eventSelect = document.getElementById("eventSelect");
+
+function loadEvents() {
+  const events = JSON.parse(localStorage.getItem("events")) || [];
+  eventSelect.innerHTML = "";
+  events.forEach(ev => {
+    const option = document.createElement("option");
+    option.value = ev.id;
+    option.textContent = `${ev.title} (${new Date(ev.date).toLocaleString()})`;
+    eventSelect.appendChild(option);
+  });
+}
+loadEvents();
+
+registerForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const events = JSON.parse(localStorage.getItem("events")) || [];
+  const eventId = parseInt(eventSelect.value);
+  const name = document.getElementById("attName").value;
+  const email = document.getElementById("attEmail").value;
+
+  const ev = events.find(e => e.id === eventId);
+  if (!ev) return;
+
+  const attendee = { name, email, ticketId: "TKT" + Date.now() };
+  ev.attendees.push(attendee);
+
+  localStorage.setItem("events", JSON.stringify(events));
+  document.getElementById("registerStatus").textContent =
+    `🎟️ Registered! Ticket ID: ${attendee.ticketId}`;
+  registerForm.reset();
+});
+
+  </script>
+</body>
+</html>

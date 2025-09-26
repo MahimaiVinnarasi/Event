@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events - Event Management</title>
+  <link rel="stylesheet" href="MAHI.CSS">
+</head>
+<body>
+  <header>
+    <h1>Available Events</h1>
+    <nav>
+      <a href="create.html">Create Event</a>
+      <a href="register.html">Register</a>
+      <a href="events.html">View Events</a>
+      <a href="attendees.html">View Attendees</a>
+    </nav>
+  </header>
+
+  <main>
+    <ul id="eventsList"></ul>
+  </main>
+
+  <script>
+    const eventsList = document.getElementById("eventsList");
+const events = JSON.parse(localStorage.getItem("events")) || [];
+
+if (events.length === 0) {
+  eventsList.innerHTML = "<li>No events available</li>";
+} else {
+  events.forEach(ev => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <strong>${ev.title}</strong> <br>
+      <small>${new Date(ev.date).toLocaleString()} • ₹${ev.price}</small>
+    `;
+    eventsList.appendChild(li);
+  });
+}
+
+  </script>
+</body>
+</html>

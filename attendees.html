@@ -1,0 +1,224 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Attendees - Event Management System</title>
+  <link rel="stylesheet" href="view-attendees.css">
+</head>
+<body>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #333;
+}
+
+header {
+  background: #4a90e2;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.attendees-section {
+  max-width: 800px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #4a90e2;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead {
+  background: #4a90e2;
+  color: white;
+}
+
+table th,
+table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table tr:hover {
+  background: #f1f1f1;
+}
+
+    </style>
+  <header>
+    <h1>View Attendees</h1>
+  </header>
+  <section class="card">
+      <h2>Attendees</h2>
+      <div id="attendeeSection">
+        <p class="status">Select an event and click "View Attendees" to see registrations.</p>
+        <ul id="attendeesList"></ul>
+        <button id="downloadBtn" style="display:none;">Download ticket</button>
+      </div>
+    </section> -->
+
+
+  <!-- <main> -->
+    <!-- <section class="attendees-section">
+      <h2>Registered Attendees</h2>
+      <table id="attendeesTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Ticket Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be added by JavaScript -->
+        <!-- </tbody>
+      </table>
+    </section>
+  </main> -->
+
+  <!-- <script >
+    function viewAttendees(id) {
+  const ev = events.find(e => e.id === id);
+  const attendeesList = document.getElementById("attendeesList");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  attendeesList.innerHTML = "";
+
+  if (!ev || ev.attendees.length === 0) {
+    attendeesList.innerHTML = "<li>No one registered yet.</li>";
+    downloadBtn.style.display = "none";
+    return;
+  }
+
+  ev.attendees.forEach((att, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${i + 1}. ${att.name} (${att.email}) — Ticket: ${att.ticketId}`;
+    attendeesList.appendChild(li);
+  }); -->
+
+  <!-- // Show download button and attach event
+  downloadBtn.style.display = "inline-block";
+  downloadBtn.onclick = () => downloadCSV(ev);
+}
+function downloadCSV(event) {
+  if (!event || event.attendees.length === 0) return;
+
+  let csvContent = "data:text/csv;charset=utf-8,";
+  csvContent += "Name,Email,Ticket ID\n";
+
+  event.attendees.forEach(att => {
+    csvContent += `${att.name},${att.email},${att.ticketId}\n`; -->
+  <!-- });
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", `${event.title}_attendees.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+} --> -->
+
+  <!-- </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Attendees - Event Management</title>
+  <link rel="stylesheet" href="./MAHI.CSS">
+</head>
+<body>
+    
+  <header>
+    <h1>Attendees</h1>
+    <nav>
+      <a href="create.html">Create Event</a>
+      <a href="register.html">Register</a>
+      <a href="events.html">View Events</a>
+      <a href="attendees.html">View Attendees</a>
+    </nav>
+  </header>
+
+  <main>
+    <label>Select Event</label>
+    <select id="eventSelect"></select>
+    <button onclick="viewAttendees()">View Attendees</button>
+
+    <ul id="attendeesList"></ul>
+    <button id="downloadBtn" style="display:none;">Download CSV</button>
+  </main>
+
+  <script >
+    const eventSelect = document.getElementById("eventSelect");
+const attendeesList = document.getElementById("attendeesList");
+const downloadBtn = document.getElementById("downloadBtn");
+
+function loadEvents() {
+  const events = JSON.parse(localStorage.getItem("events")) || [];
+  eventSelect.innerHTML = "";
+  events.forEach(ev => {
+    const option = document.createElement("option");
+    option.value = ev.id;
+    option.textContent = ev.title;
+    eventSelect.appendChild(option);
+  });
+}
+loadEvents();
+
+function viewAttendees() {
+  const events = JSON.parse(localStorage.getItem("events")) || [];
+  const eventId = parseInt(eventSelect.value);
+  const ev = events.find(e => e.id === eventId);
+
+  attendeesList.innerHTML = "";
+  if (!ev || ev.attendees.length === 0) {
+    attendeesList.innerHTML = "<li>No one registered yet.</li>";
+    downloadBtn.style.display = "none";
+    return;
+  }
+
+  ev.attendees.forEach((att, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${i + 1}. ${att.name} (${att.email}) — Ticket: ${att.ticketId}`;
+    attendeesList.appendChild(li);
+  });
+
+  downloadBtn.style.display = "inline-block";
+  downloadBtn.onclick = () => downloadCSV(ev);
+}
+
+function downloadCSV(event) {
+  let csvContent = "data:text/csv;charset=utf-8,Name,Email,Ticket ID\n";
+  event.attendees.forEach(att => {
+    csvContent += `${att.name},${att.email},${att.ticketId}\n`;
+  });
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", `${event.title}_attendees.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+  </script>
+</body>
+</html>
